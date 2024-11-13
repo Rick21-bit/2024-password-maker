@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Password Maker</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #f4f4f7; color: #333; margin: 0; }
+    .box { max-width: 460px; margin: 40px auto; padding: 24px; background: #fff; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    h1 { margin-top: 0; color: #8e44ad; }
+    .output { font-size: 1.4rem; padding: 12px; background: #f0f0f5; border-radius: 6px; word-break: break-all; margin: 16px 0; }
+    label { display: block; margin: 8px 0; }
+    button { background: #8e44ad; color: #fff; border: none; padding: 12px; width: 100%; border-radius: 6px; font-size: 16px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>Password Maker</h1>
+    <label>Length <input type="number" id="len" value="16" min="6" max="64" /></label>
+    <label><input type="checkbox" id="upper" checked /> Uppercase</label>
+    <label><input type="checkbox" id="nums" checked /> Numbers</label>
+    <label><input type="checkbox" id="sym" checked /> Symbols</label>
+    <button onclick="generate()">Generate</button>
+    <div class="output" id="out"></div>
+  </div>
+  <script>
+    function generate() {
+      const len = parseInt(document.getElementById('len').value);
+      const upper = document.getElementById('upper').checked;
+      const nums = document.getElementById('nums').checked;
+      const sym = document.getElementById('sym').checked;
+      let chars = 'abcdefghijklmnopqrstuvwxyz';
+      if (upper) chars += 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+      if (nums) chars += '0123456789';
+      if (sym) chars += '!@#$%^&*()_+-=[]{}|;:,.?';
+      let out = '';
+      for (let i = 0; i < len; i++) out += chars.charAt(Math.floor(Math.random() * chars.length));
+      document.getElementById('out').textContent = out;
+    }
+    generate();
+  </script>
+</body>
+</html>
